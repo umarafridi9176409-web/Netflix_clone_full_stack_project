@@ -1,0 +1,96 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  
+  /* Netflix Dark Theme */
+  --bg-primary: #0f0f0f;
+  --bg-secondary: #141414;
+  --bg-tertiary: #1a1a1a;
+  --accent: #e50914;
+  --accent-hover: #f40612;
+  --text-primary: #ffffff;
+  --text-secondary: #b3b3b3;
+  --border-color: #404040;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+}
+
+body {
+  @apply bg-gradient-to-b from-[#0f0f0f] to-[#0f0f0f] text-white min-h-screen antialiased overflow-x-hidden;
+  background-attachment: fixed;
+}
+
+/* Scrollbar Styling */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #1a1a1a;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #404040;
+  border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #565656;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+::selection {
+  background: rgba(229, 9, 20, 0.6);
+  color: white;
+}
+
+/* Global Components */
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center gap-2 rounded-md bg-[#e50914] hover:bg-[#f40612] text-white font-semibold px-6 py-3 transition-all duration-300 cursor-pointer;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center gap-2 rounded-md bg-white/20 hover:bg-white/30 text-white font-semibold px-6 py-3 transition-all duration-300 cursor-pointer;
+  }
+
+  .glass-effect {
+    @apply bg-black/40 backdrop-blur-xl border border-white/10;
+  }
+
+  .gradient-text {
+    @apply bg-gradient-to-r from-[#e50914] to-[#f40612] bg-clip-text text-transparent;
+  }
+
+  .smooth-transition {
+    @apply transition-all duration-300 ease-out;
+  }
+
+  .movie-card-container {
+    @apply relative overflow-hidden rounded-xl bg-[#1a1a1a] shadow-2xl cursor-pointer;
+  }
+
+  .placeholder-loading {
+    @apply bg-gradient-to-r from-[#1a1a1a] via-[#2a2a2a] to-[#1a1a1a] animate-pulse;
+  }
+}
